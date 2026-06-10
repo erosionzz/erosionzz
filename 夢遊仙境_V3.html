@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夢遊仙境</title>
+<style>
+:root{
+--blue:#a8c7e8;
+--lav:#ddd0f7;
+--glass:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box}
+body{
+margin:0;color:#fff;
+font-family:"Noto Sans TC",sans-serif;
+background:linear-gradient(135deg,var(--blue),var(--lav));
+background-attachment:fixed;
+overflow-x:hidden;
+}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.06;background:repeating-linear-gradient(0deg,transparent 0 3px,white 3px 4px)}
+.warning{
+position:fixed;inset:0;z-index:9999;
+display:flex;align-items:center;justify-content:center;
+background:#000;text-align:center;
+animation:fadeout 3.5s forwards;
+}
+.warning h1{letter-spacing:4px}
+@keyframes fadeout{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hero h1{font-size:clamp(3rem,8vw,6rem);cursor:pointer;text-shadow:0 0 25px white}
+.hero p{font-size:1.2rem}
+.card{
+width:min(920px,92%);
+margin:25px auto;
+padding:28px;
+background:var(--glass);
+backdrop-filter:blur(18px);
+border-radius:28px;
+}
+.float{position:fixed;opacity:.18;font-size:2rem;pointer-events:none;animation:f 18s infinite ease-in-out}
+.a{left:5%;top:15%}.b{right:10%;top:50%}.c{left:80%;top:25%}
+@keyframes f{50%{transform:translateY(-40px)}}
+.eye-cursor{cursor:crosshair}
+button{padding:12px 20px;border:none;border-radius:999px;cursor:pointer}
+.memory{
+height:180px;border-radius:18px;
+display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#bfd8ff,#eedcff);
+margin:12px 0;
+color:#444;
+}
+footer{text-align:center;padding:40px;opacity:.8}
+a{color:#fff}
+.secret{transition:.2s}
+.secret:hover{letter-spacing:2px}
+</style>
+</head>
+<body class="eye-cursor">
+
+<div class="warning">
+<div>
+<h1>WARNING</h1>
+<p>你即將進入我的夢境</p>
+</div>
+</div>
+
+<div class="noise"></div>
+<div class="float a">🐟</div>
+<div class="float b">👁</div>
+<div class="float c">✦</div>
+
+<section class="hero">
+<div>
+<h1 id="title">恭喜你找到了我</h1>
+<p id="subtitle">躲貓貓結束</p>
+<p>有些夢做得太久，就會開始相信它是真的。</p>
+</div>
+</section>
+
+<section class="card">
+<h2>𖦹眠蝕ᶻ𝗓𐰁</h2>
+<p><i>我今豈是輕生者，只為從前死過來。</i></p>
+<p>
+此網頁發佈的所有作品，意在取悅自己，並透過影片與圖片強制干預他人的思想。
+如果翻閱後出現不適、失眠、幻聽或短暫的自我懷疑，恭喜你，你懷上了我的一部分。
+</p>
+
+<h3>◉ 正在播放</h3>
+<p>It's Me</p>
+<button onclick="document.getElementById('bgm').play()">▶ 進入夢境</button>
+<audio id="bgm" controls style="width:100%;margin-top:15px">
+<source src="share_a87b771cce376ad932224cc77cbdbb02.mp4" type="audio/mp4">
+</audio>
+
+<p>
+出口不存在<br><br>
+但你可以在這裡找到我<br><br>
+<a href="https://instagram.com/erosion.zz" target="_blank">erosion.zz</a>
+</p>
+</section>
+
+<section class="card">
+<h2>記憶碎片</h2>
+<div class="memory">碎片 01</div>
+<div class="memory">碎片 02</div>
+<div class="memory">碎片 03</div>
+<p>之後把你的照片放進這裡。</p>
+</section>
+
+<section class="card">
+<h2>日記</h2>
+<h3>咪的天</h3>
+<p>當你看到這篇貼文代表我成功了</p>
+</section>
+
+<section class="card">
+<h2>留言板</h2>
+<p>Giscus 安裝後貼到這裡。</p>
+<div id="giscus"></div>
+</section>
+
+<footer id="footerText">夢遊仙境 ✦ Dreamcore Blog</footer>
+
+<script>
+let clicks=0;
+const title=document.getElementById("title");
+title.addEventListener("click",()=>{
+clicks++;
+if(clicks===5) alert("你怎麼還在這裡？");
+if(clicks===6) alert("我也還在。");
+});
+
+title.addEventListener("mouseenter",()=>{
+title.textContent="恭喜你找到我了";
+});
+title.addEventListener("mouseleave",()=>{
+title.textContent="恭喜你找到了我";
+});
+
+const sub=document.getElementById("subtitle");
+sub.addEventListener("mouseenter",()=>{
+if(Math.random()<0.5) sub.textContent="我找到你了";
+});
+sub.addEventListener("mouseleave",()=>{
+sub.textContent="躲貓貓結束";
+});
+
+const h=new Date().getHours();
+if(h>=23||h<=4){
+document.getElementById("footerText").innerHTML+="<br>現在是適合做夢的時間。";
+}
+</script>
+</body>
+</html>
